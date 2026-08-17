@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume — SkillTwin{% endblock %}
+{% block content %}
+<div class="card form" style="max-width:720px">
+    <h2>Upload your resume</h2>
+    <p class="muted">Upload a PDF or text resume. We'll try to extract skills automatically.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="row">
+            <button class="btn" type="submit">Upload</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

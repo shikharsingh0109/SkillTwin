@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap — SkillTwin{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Skill Gap</h2>
+    <p class="muted">We'll analyze your resume, GitHub, and profile to identify skill gaps and recommend learning steps. Coming soon.</p>
+    <p><a class="btn" href="/resume/upload/">Upload Resume</a> <a class="btn" href="{% url 'profile' %}">Edit Profile</a></p>
+</div>
+{% endblock %}

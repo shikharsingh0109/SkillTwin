@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}AI Roadmap — SkillTwin{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>AI Roadmap</h2>
+    <p class="muted">Generate a step-by-step learning plan tailored to your goals. This will use detected skills and gaps to build a timeline. Coming soon.</p>
+    <p><a class="btn" href="{% url 'skill_gap' %}">Check Skill Gap</a></p>
+</div>
+{% endblock %}

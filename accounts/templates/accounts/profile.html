@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Profile — SkillTwin{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="card" style="max-width:420px">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:84px;height:84px;border-radius:12px;overflow:hidden;background:#031021;display:flex;align-items:center;justify-content:center">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar }}" alt="avatar" style="width:100%;height:100%;object-fit:cover">
+        {% else %}
+          <div style="font-size:28px;color:var(--accent)">{{ request.user.username|slice:":1"|upper }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <h2 style="margin:0">{{ request.user.get_full_name|default:request.user.username }}</h2>
+        <p class="muted">{{ profile.target_role|default:'Set your target role' }}</p>
+      </div>
+    </div>
+
+    <hr style="margin:14px 0">
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="row">
+        <button class="btn" type="submit">Save profile</button>
+      </div>
+    </form>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>About</h3>
+      <p class="muted">Education</p>
+      <p>{{ profile.education|linebreaksbr|default:'—' }}</p>
+
+      <p class="muted">Experience</p>
+      <p>{{ profile.experience|linebreaksbr|default:'—' }}</p>
+
+      <p class="muted">GitHub</p>
+      {% if profile.github_username %}
+        <p><a href="https://github.com/{{ profile.github_username }}" target="_blank">{{ profile.github_username }}</a></p>
+      {% else %}
+        <p class="muted">Not connected</p>
+      {% endif %}
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Your Skills</h3>
+      <p class="muted">Add skills from resume or GitHub to populate this list.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
